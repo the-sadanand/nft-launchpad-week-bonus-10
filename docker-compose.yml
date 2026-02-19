@@ -1,0 +1,23 @@
+services:
+  hardhat-node:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: contracts
+    container_name: hardhat-node
+    ports:
+      - "8545:8545"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: frontend   # ✅ match Dockerfile stage
+    container_name: nft-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_RPC_URL: http://hardhat-node:8545
+      NEXT_PUBLIC_CONTRACT_ADDRESS: ${NEXT_PUBLIC_CONTRACT_ADDRESS}
+    depends_on:
+      - hardhat-node

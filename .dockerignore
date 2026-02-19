@@ -1,0 +1,56 @@
+# =========================
+# Git
+# =========================
+.git
+.gitignore
+
+# =========================
+# Node
+# =========================
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Next.js build output
+.next
+out
+dist
+build
+coverage
+
+# =========================
+# Environment / Secrets
+# =========================
+.env
+.env.*
+PRIVATE_KEY
+mnemonic.txt
+
+# =========================
+# Hardhat artifacts
+# =========================
+artifacts
+cache
+typechain
+deployments
+
+# =========================
+# OS / Editor
+# =========================
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# =========================
+# Docker files themselves
+# =========================
+docker-compose.yml
+docker-compose.override.yml
+
+# =========================
+# Misc
+# =========================
+*.log
+tmp
+temp
